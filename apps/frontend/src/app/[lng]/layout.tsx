@@ -5,21 +5,21 @@
 // --- DO NOT EDIT HEADER --- //
 "use client";
 
+import { useParams } from 'next/navigation';
 import { ThemeProvider } from '../../contexts/ThemeContext';
 import { LanguageSelector } from '../../components/LanguageSelector';
 import { Navigation } from '../../components/Navigation';
 
 export default function LangLayout({
   children,
-  params,
 }: {
   children: React.ReactNode
-  params: { lng: string }
 }) {
+  const { lng } = useParams<{ lng: string }>();
   return (
     <ThemeProvider>
-      <div lang={params.lng}>
-        <Navigation lng={params.lng} />
+      <div lang={lng}>
+        <Navigation lng={lng} />
         <div style={{ 
           position: 'fixed', 
           top: '20px', 

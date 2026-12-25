@@ -95,8 +95,8 @@ services:
 
   frontend:
     build:
-      context: ./apps/frontend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: apps/frontend/Dockerfile
     container_name: abt_frontend
     restart: unless-stopped
     env_file: .env

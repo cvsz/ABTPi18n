@@ -5,6 +5,8 @@
 // --- DO NOT EDIT HEADER --- //
 "use client";
 
+import { useParams } from 'next/navigation';
+
 import React, { useState } from 'react';
 import { initI18n } from '../../i18n/client';
 import { useTranslation } from 'react-i18next';
@@ -12,8 +14,9 @@ import { ThemeCustomizer } from '../../../components/settings/ThemeCustomizer';
 import { TelegramLink } from '../../../components/settings/TelegramLink';
 import { NotificationPreferences } from '../../../components/settings/NotificationPreferences';
 
-export default function SettingsPage({ params }: { params: { lng: string } }) {
-  initI18n(params.lng);
+export default function SettingsPage() {
+  const { lng } = useParams<{ lng: string }>();
+  initI18n(lng);
   const { t } = useTranslation('translation');
   const [exchange, setExchange] = useState('binance');
   const [apiKey, setApiKey] = useState('');

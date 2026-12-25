@@ -9,17 +9,18 @@ import React from 'react';
 import { initI18n } from '../../i18n/client';
 import { useTranslation } from 'react-i18next';
 import { GoogleSignIn } from '../../../components/auth/GoogleSignIn';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 
-export default function LoginPage({ params }: { params: { lng: string } }) {
-  initI18n(params.lng);
+export default function LoginPage() {
+  const { lng } = useParams<{ lng: string }>();
+  initI18n(lng);
   const { t } = useTranslation('translation');
   const router = useRouter();
 
   const handleSuccess = (user: any) => {
     console.log('Login successful:', user);
     // Redirect to dashboard
-    router.push(`/${params.lng}/dashboard`);
+    router.push(`/${lng}/dashboard`);
   };
 
   const handleError = (error: string) => {
