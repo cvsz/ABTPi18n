@@ -104,8 +104,8 @@ FRONTEND_URL=http://localhost:3001 npm run screenshot
 # Staging environment
 FRONTEND_URL=https://staging.example.com npm run screenshot
 
-# Production
-FRONTEND_URL=https://abtpi18n.com npm run screenshot
+# For a production endpoint you control (replace the placeholder)
+FRONTEND_URL=https://frontend.example.invalid npm run screenshot
 ```
 
 ### Available Commands

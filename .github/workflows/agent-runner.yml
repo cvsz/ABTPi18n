@@ -1,31 +1,35 @@
-# .github/workflows/agent-runner.yml
-name: Omega Copilot Agent Runner
+name: Copilot Agent Configuration Check (read-only)
+
 on:
   workflow_dispatch:
-    inputs:
-      task:
-        description: 'Agent task JSON (see .copilot/prompts)'
-        required: true
-  pull_request:
-    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
 
 jobs:
-  run-agent:
+  check:
+    name: Check agent manifest presence
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
-      actions: write
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Run Copilot Agent CLI
+      - name: Inspect manifest metadata without executing it
         env:
-          COPILOT_TOKEN: ${{ secrets.COPILOT_AGENT_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          EXPECTED_SHA: ${{ github.sha }}
+        shell: bash
         run: |
-          # production invoker — ensure agent config is present
-          test -f .copilot/agent.yml || (echo "Missing agent.yml" && exit 1)
-          copilot agents run --manifest .copilot/agent.yml --input "$GITHUB_EVENT_INPUT" --repo $GITHUB_REPOSITORY
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          TYPE="$(gh api "repos/$REPOSITORY/contents/.copilot/agent.yml?ref=$EXPECTED_SHA" --jq .type)"
+          if [[ "$TYPE" != file ]]; then
+            echo '::error::Expected a tracked agent manifest file.'
+            exit 1
+          fi
+          {
+            echo '## Copilot agent manifest presence check'
+            echo "Commit: $EXPECTED_SHA"
+            echo 'This check does not execute the manifest, use a Copilot credential or mutate repository data.'
+            echo 'Running an agent requires a separately reviewed owner-controlled integration.'
+          } >> "$GITHUB_STEP_SUMMARY"
