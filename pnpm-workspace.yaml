@@ -6,3 +6,13 @@ allowBuilds:
   '@prisma/engines': set this to true or false
   prisma: set this to true or false
   sharp: set this to true or false
+
+# Minimum patched versions within current parent dependency ranges.
+overrides:
+  cross-spawn@7: 7.1.1
+  source-map-js@1: 1.2.2
+  js-yaml@3: 3.15.2
+  js-yaml@4: 4.3.2
+  brace-expansion@1: 1.1.21
+  browserslist@4: 4.28.7
+  baseline-browser-mapping@2: 2.11.0

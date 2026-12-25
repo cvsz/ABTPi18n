@@ -5,6 +5,8 @@
 // --- DO NOT EDIT HEADER --- //
 "use client";
 
+import { useParams } from 'next/navigation';
+
 import React, { useEffect, useState } from 'react';
 import { initI18n } from '../../i18n/client';
 import { useTranslation } from 'react-i18next';
@@ -16,8 +18,9 @@ interface PnlResponse {
   last_update: string;
 }
 
-export default function DashboardPage({ params }: { params: { lng: string } }) {
-  initI18n(params.lng);
+export default function DashboardPage() {
+  const { lng } = useParams<{ lng: string }>();
+  initI18n(lng);
   const { t } = useTranslation('translation');
   const [pnl, setPnl] = useState<PnlResponse | null>(null);
 
@@ -37,10 +40,10 @@ export default function DashboardPage({ params }: { params: { lng: string } }) {
       </section>
       <section>
         <div>{t('strategies.list')}:</div>
-        <Strategies locale={params.lng} />
+        <Strategies locale={lng} />
       </section>
       <section>
-        <BotControl locale={params.lng} />
+        <BotControl locale={lng} />
       </section>
     </div>
   );
